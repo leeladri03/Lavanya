@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Something Special 💝</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Cursor Trail Container -->
+    <div id="cursor-trail"></div>
+
+    <!-- Music Control -->
+    <button class="music-btn" id="musicBtn" onclick="toggleMusic()">
+        <span id="musicIcon">🔇</span>
+    </button>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <h1 class="loading-text">Preparing something special... 💝</h1>
+            <div class="loading-bar">
+                <div class="loading-progress" id="loadingProgress"></div>
+            </div>
+            <p class="loading-message" id="loadingMessage">Loading your smile...</p>
+        </div>
+    </div>
+
+    <!-- Floating Hearts Background -->
+    <div class="hearts-container">
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+    </div>
+
+    <!-- Fun Text Corner -->
+    <div class="corner-text">No screenshots please 😄</div>
+
+    <!-- Close Button -->
+    <button class="close-btn" onclick="resetApp()">×</button>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Screen 1: Landing -->
+        <div class="screen" id="screen1">
+            <div class="card">
+                <h1>Hey Lavanya 🙂</h1>
+                <p>This is something small I made.<br>No pressure. Just for fun.</p>
+                <button class="btn-primary" onclick="nextScreen(2)">Start →</button>
+            </div>
+        </div>
+
+        <!-- Screen 2: Countdown -->
+        <div class="screen" id="screen2">
+            <div class="card">
+                <h2>Just so you know... ⏰</h2>
+                <div class="countdown-box">
+                    <div class="countdown-number" id="daysSince">0</div>
+                    <p>Days since I started liking you 💙</p>
+                </div>
+                <button class="btn-primary" onclick="nextScreen(3)">Continue →</button>
+            </div>
+        </div>
+
+        <!-- Screen 3: Question 1 -->
+        <div class="screen" id="screen3">
+            <div class="card">
+                <h2>Random question 😄</h2>
+                <p>Do you like small surprises?</p>
+                <button class="btn-option" onclick="answer(1, 'Yes 😊')">Yes 😊</button>
+                <button class="btn-option" onclick="answer(1, 'Sometimes 😌')">Sometimes 😌</button>
+                <div class="reaction" id="reaction1"></div>
+            </div>
+        </div>
+
+        <!-- Screen 4: Question 2 -->
+        <div class="screen" id="screen4">
+            <div class="card">
+                <h2>Be honest 😜</h2>
+                <p>When someone puts effort just for you, how does it feel?</p>
+                <button class="btn-option" onclick="answer(2, 'Cute 🥰')">Cute 🥰</button>
+                <button class="btn-option" onclick="answer(2, 'Awkward 😅')">Awkward 😅</button>
+                <button class="btn-option" onclick="answer(2, 'Special 💖')">Special 💖</button>
+                <div class="reaction" id="reaction2"></div>
+            </div>
+        </div>
+
+        <!-- Screen 5: Question 3 -->
+        <div class="screen" id="screen5">
+            <div class="card">
+                <h2>Do you believe feelings should be said instead of hidden?</h2>
+                <button class="btn-option" onclick="answer(3, 'Yes 💬')">Yes 💬</button>
+                <button class="btn-option" onclick="answer(3, 'Depends 🤔')">Depends 🤔</button>
+                <div class="reaction" id="reaction3"></div>
+            </div>
+        </div>
+
+        <!-- Screen 6: Do you like me question -->
+        <div class="screen" id="screen6">
+            <div class="card">
+                <h2>One more question... 💙</h2>
+                <p>Do you like me?</p>
+                <div class="final-buttons">
+                    <button class="btn-yes" id="yesBtn" onclick="handleLikeResponse('yes')">YES 😊</button>
+                    <button class="btn-no" id="noBtn" onclick="handleLikeResponse('no')">NO 😌</button>
+                </div>
+                <div class="no-hint" id="noHint"></div>
+            </div>
+        </div>
+
+        <!-- Screen 7: Yes Response -->
+        <div class="screen" id="screen7">
+            <div class="card">
+                <h1>You made my day! 😊</h1>
+                <p>Thank you for being honest.<br>This means everything to me 💕</p>
+                <button class="btn-primary" onclick="nextScreen(9)">Continue →</button>
+            </div>
+        </div>
+
+        <!-- Screen 8: No Response -->
+        <div class="screen" id="screen8">
+            <div class="card">
+                <h1>Okay, I respect your honesty 🙂</h1>
+                <p>Thank you for being honest with me.<br>I really appreciate it.</p>
+                <button class="btn-primary" onclick="nextScreen(9)">Continue →</button>
+            </div>
+        </div>
+
+        <!-- Screen 9: Confession -->
+        <div class="screen" id="screen9">
+            <div class="card">
+                <h1>Lavanya... 👉👈</h1>
+                <p>Nenu neeku okati cheppali...<br><br>I like you Lavanya 💙</p>
+                <button class="btn-primary" onclick="nextScreen(10)">Continue →</button>
+            </div>
+        </div>
+
+        <!-- Screen 10: Reasons I Like You -->
+        <div class="screen" id="screen10">
+            <div class="card">
+                <h2>Things I love about you... 💕</h2>
+                <div class="reasons-list">
+                    <div class="reason-item">1. Your smile makes my day brighter ☀️</div>
+                    <div class="reason-item">2. Your beautiful eyes 👀✨</div>
+                    <div class="reason-item">3. The way you laugh 😊</div>
+                    <div class="reason-item">4. Everything about you, honestly 💙</div>
+                </div>
+                <button class="btn-primary" onclick="nextScreen(11)">Continue →</button>
+            </div>
+        </div>
+
+        <!-- Screen 11: My Deep Feelings -->
+        <div class="screen" id="screen11">
+            <div class="card">
+                <h2>My feelings... 💗</h2>
+                <p style="text-align: left; line-height: 1.8;">
+                    Lavanya, nvu ante naku chala istam. Endhuku ani naku first lo theliyadu 🤔<br><br>
+                    
+                    First lo naku just oka crush feelings undedi. Ninnu chusina apudu chala happy ga undedi 😊<br><br>
+                    
+                    Neeku first ne cheppali anukonna, but okavela cheppaka matladavu emo ani bayam vesindi 😔 Last week intern ayyelopu cheppali anukonna, but adi correct time kadhu anipinchindi.<br><br>
+                    
+                    Ipudu endhuko cheppeyali anipisthundi. Daily thega gurthuku vasthunavu Lavanya 💙<br><br>
+                    
+                    Nenu reels just time pass kosam chuse vadini, but ipudu neeku send chedam ani chusthunna 😅
+                </p>
+                <button class="btn-primary" onclick="nextScreen(12)">Continue →</button>
+            </div>
+        </div>
+
+        <!-- Screen 12: Always on Mind -->
+        <div class="screen" id="screen12">
+            <div class="card">
+                <h2>You're always on my mind... 💭</h2>
+                <p style="text-align: left; line-height: 1.8;">
+                    Nenu epudu bayataki vellina, shopping ki vellina... 🛍️<br><br>
+                    
+                    Jewellery, earrings, chains... emaina chusthe nve gurthuku vasthunavu 💍<br><br>
+                    
+                    "Ee earrings Lavanya ki baguntayi kadha... ee dress thanaki bagundi kadha..." ani epudu nve gurthuku vasthunavu 😊<br><br>
+                    
+                    Office lo kuda vere vallani "Lavanya" ani pilusthunna 😅 Monna Vineelani kuda "Lavanya, files send chai" ani pilicha 😂<br><br>
+                    
+                    Ento ardam kavatla... 🤷♂️
+                </p>
+                <button class="btn-primary" onclick="nextScreen(13)">Continue →</button>
+            </div>
+        </div>
+
+        <!-- Screen 13: Connection -->
+        <div class="screen" id="screen13">
+            <div class="card">
+                <h2>You became special... ✨</h2>
+                <p style="text-align: left; line-height: 1.8;">
+                    General ga nenu evariki ayina daggara avvali ante chala time paduthundi ⏳<br><br>
+                    
+                    But emito theliyadu kani, nvu naku chala daggara ayyi poyavu 🤗<br><br>
+                    
+                    Daily nenu reel pettaka nee notification kosam eduru chuse vadini 📱<br><br>
+                    
+                    Aa notification vachina "nve emo" ani chuse vadini 👀💙<br><br>
+                    
+                    Sare, edi ayithe adi ayindi... cheppedam anipinchindi 😌
+                </p>
+                <button class="btn-primary" onclick="nextScreen(16)">Continue →</button>
+            </div>
+        </div>
+
+        <!-- Screen 14: Things I Want To Do With You -->
+        <div class="screen" id="screen14">
+            <div class="card">
+                <h2>Things I want to do with you... 🌟</h2>
+                <div class="bucket-list">
+                    <div class="bucket-item">☕ Coffee dates and long conversations</div>
+                    <div class="bucket-item">🎬 Movie nights together</div>
+                    <div class="bucket-item">🚶 Long walks and random talks</div>
+                    <div class="bucket-item">🍕 Try new food places</div>
+                    <div class="bucket-item">📸 Make memories together</div>
+                    <div class="bucket-item">🌅 Watch sunsets</div>
+                    <div class="bucket-item">💙 Just spend time with you</div>
+                </div>
+                <button class="btn-primary" onclick="nextScreen(15)">Continue →</button>
+            </div>
+        </div>
+
+        <!-- Screen 15: Spin Wheel -->
+        <div class="screen" id="screen15">
+            <div class="card">
+                <h2>Naa tho bayataki vasthava? 💙</h2>
+                <p style="margin-bottom: 20px;">Please no anaku, just oka sari raa chalu please Lavanya 🙏</p>
+                <div class="spin-container">
+                    <canvas id="spinWheel" width="300" height="300"></canvas>
+                    <div class="spin-arrow">▼</div>
+                </div>
+                <button class="btn-primary" id="spinBtn" onclick="spinWheel()" style="margin-top: 20px;">Spin! 🎯</button>
+                <p id="spinResult" style="margin-top: 20px; font-size: 1.2em; color: #ff69b4; min-height: 30px;"></p>
+            </div>
+        </div>
+
+        <!-- Screen 16: Final Confession -->
+        <div class="screen" id="screen16">
+            <div class="card">
+                <h1>Nvu ante naku istam Lavanya 💙</h1>
+                <p style="line-height: 1.8;">
+                    Edi emi... nvu answer cheyyali ani kaadhu 🙏<br><br>
+                    
+                    Nenu just naa feelings chepthunna 💬<br><br>
+                    
+                    Nvu yes chepthavo no chepthano adi nee choice. But nenu mathram ninnu ela ista paduthune unta 😊💕<br><br>
+                    
+                    Naa meda neeku elanti opinion undo naku theliyadu but...<br><br>
+                    
+                    <strong>Oka sari bayataki raa vachu natho? ☕🌟</strong>
+                </p>
+                <p style="font-size: 0.9em; color: #999; margin: 20px 0;">No option ledu, vethakaku 😊 Kinda aa three lo edokati select chai please 💙</p>
+                <div class="final-buttons" style="flex-direction: column; gap: 10px;">
+                    <button class="btn-yes" onclick="handleDateResponse('yes')">Okay, vastha! 😊</button>
+                    <button class="btn-option" onclick="handleDateResponse('time')">Naku koncham time kavali 🤔</button>
+                    <button class="btn-option" onclick="handleDateResponse('nextweek')">Maybe next week? 📅</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 17: Date Yes Response -->
+        <div class="screen" id="screen17">
+            <div class="card">
+                <h1>This makes me so happy! 😊💕</h1>
+                <p>I can't wait!<br>Thank you Lavanya 💙</p>
+                <button class="btn-primary" onclick="nextScreen(14)">Continue →</button>
+            </div>
+        </div>
+
+        <!-- Screen 18: Need Time Response -->
+        <div class="screen" id="screen18">
+            <div class="card">
+                <h1>That's completely okay 🙂</h1>
+                <p>Take all the time you need.<br>No pressure at all 💙<br><br>I'll be here whenever you're ready 😊</p>
+                <button class="btn-primary" onclick="nextScreen(14)">Continue →</button>
+            </div>
+        </div>
+
+        <!-- Screen 19: Next Week Response -->
+        <div class="screen" id="screen19">
+            <div class="card">
+                <h1>Next week sounds perfect! 😊</h1>
+                <p>I'll wait for you.<br>Thank you for considering 💙</p>
+                <button class="btn-primary" onclick="nextScreen(14)">Continue →</button>
+            </div>
+        </div>
+
+        <!-- Screen 21: Thank You -->
+        <div class="screen" id="screen21">
+            <div class="card">
+                <h1>Thank you Lavanya 😊</h1>
+                <p>For taking the time to go through this.<br>It means a lot to me.<br><br>Whatever your answer is,<br>I respect you 💙</p>
+                <button class="btn-primary" onclick="nextScreen(14)">Continue →</button>
+            </div>
+        </div>
+
+        <!-- Screen 22: Beautiful Smile - Final -->
+        <div class="screen" id="screen22">
+            <div class="card love-letter">
+                <h2>A Special Note... 💌</h2>
+                <div class="letter-content">
+                    <p style="text-align: left; line-height: 1.8;">
+                        Nvu ante naku chala chala istam 💙<br><br>
+                        
+                        Edi neeku funny ga anipincha vachu, but edi nijam. Ela cheppalo theliyaka ela chepthunna 😅<br><br>
+                        
+                        Oka vela edi neeku ibbandi ga anipisthe sorry, but cheppali anipinchi cheppa 🙏<br><br>
+                        
+                        Cheppaka pothe life long regret avutha andhuke cheppa 💭<br><br>
+                        
+                        Nvu nammina nammaka poyina... You look so beautiful when you smile 😊✨<br><br>
+                        
+                        Ala chusthu undi povachu ninnu 💕
+                    </p>
+                    <p style="text-align: right; margin-top: 30px; color: #ff69b4; font-style: italic;">
+                        - Your Leeladri 💙
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confetti Container -->
+    <canvas id="confetti"></canvas>
+
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-romantic-piano-melody-533.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
